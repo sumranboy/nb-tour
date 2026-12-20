@@ -67,15 +67,15 @@ function render(){
  $('#creditNote').textContent=t('ภาพจาก Wikimedia Commons ย่อขนาด แปลงเป็น WebP และแสดงโดยตัดขอบและซ้อนสีเข้ม ภาพที่ปรับแล้วยังคงใช้สัญญาอนุญาตเดิม','Wikimedia Commons images resized and converted to WebP, displayed cropped with a dark overlay. Adaptations retain the licenses linked below.')
  document.documentElement.lang=t('th','en')
  $('#lang').textContent=t('English','ภาษาไทย')
- $('#headline').innerHTML=t('เที่ยวนิวยอร์ก<br>คุยกับบีและโน้ตได้เลย','New York rides<br>with Be and Note')
- $('#intro').textContent=t('เราสองคนเป็นคนขับรถคนไทยในนิวยอร์กครับ คุยภาษาไทยกับเราได้โดยตรง เราจะดูเส้นทางและคิดราคาให้ตามทริปของคุณ','We’re Be and Note, two Thai drivers in New York. Talk to us directly in Thai. We’ll review your plans ourselves and put together a personal quote.')
+ $('#headline').innerHTML=t('เที่ยวนิวยอร์ก<br>ให้พวกเราขับรถให้คุณนะครับ','New York rides<br>Let us drive for you')
+ $('#intro').textContent=t('เราเป็นทีมคนขับรถคนไทยในนิวยอร์กครับ ลองใช้บริการเราดูนะครับ คุยภาษาไทยได้โดยตรง เราดูเส้นทางและคิดราคาให้ตามทริปของคุณ รู้ราคาก่อนเดินทาง ไม่มีเซอร์ไพรส์ทีหลังครับ','We’re a team of Thai drivers in New York. Give our service a try and talk to us directly in Thai. We’ll review your plans and send a personal quote, so you know the price before you ride, with no surprises later.')
  $('#promise').textContent=promiseText()
  $('#terms').textContent=t('ขอราคาได้เลยโดยไม่ต้องสมัครสมาชิก ยังไม่มีการจองรถในขั้นตอนนี้ครับ','No account needed. Asking for a quote doesn’t reserve a ride.')
  $('#cta').textContent=t('เริ่มขอราคา','Request a quote')
  $('#title').textContent=t('เลือกประเภทบริการ','Choose a service')
  $('#lead').textContent=t('เลือกทริปที่ต้องการ แล้วบอกเราว่าให้ไปรับที่ไหน ไปส่งที่ไหน และเดินทางวันไหนครับ','Choose your trip and tell us where and when to pick you up and where you’re going.')
  $('#thankTitle').textContent=t('ขอบคุณที่นึกถึงเราครับ','Thank you for thinking of us')
- $('#next').textContent=t('บีกับโน้ตจะดูรายละเอียดทริปเอง แล้วส่งราคาให้ทางช่องทางที่คุณเลือกครับ','Be and Note will review your trip personally and reply using your preferred contact method.')
+ $('#next').textContent=t('ทีมคนขับของเราจะดูรายละเอียดทริปเอง แล้วส่งราคาให้ทางช่องทางที่คุณเลือกครับ','Our drivers will review your trip personally and reply using your preferred contact method.')
  $('#repeat').textContent=promiseText()
  $('#booking').textContent=t('ไม่ต้องสมัครสมาชิกครับ การขอราคายังไม่ใช่การยืนยันการจองรถ','No account needed. Your ride is only confirmed once we’ve agreed on the details with you.')
  $('#receiptLabel').textContent=t('ดูผลการส่งด้านล่าง หาก Google แจ้งว่าบันทึกคำตอบแล้ว ก็เรียบร้อยครับ','Check the Google Forms result below. “Your response has been recorded” confirms delivery.')
@@ -171,7 +171,7 @@ form.onsubmit=e=>{
  const chosen=trip<2?$('.choice [aria-pressed=true]').textContent:$('.scene h2').textContent
  $('#check').textContent=t('ตรวจสอบก่อนส่ง','Review your request')
  $('pre').textContent=[chosen,...lines,t('ชื่อ-นามสกุล','Full name')+' — '+values.name.trim(),contact].join('\n')
- $('#hint').textContent=t('ลองเช็กวัน เวลา และช่องทางติดต่ออีกครั้งนะครับ เมื่อส่งแล้ว บีกับโน้ตจะตอบกลับภายใน 24–48 ชั่วโมง ยังไม่ต้องจ่ายเงินและยังไม่ได้จองรถครับ','Check your dates and contact details. Be and Note will reply within 24 to 48 hours. No payment or reservation is made here.')
+ $('#hint').textContent=t('ลองเช็กวัน เวลา และช่องทางติดต่ออีกครั้งนะครับ เมื่อส่งแล้ว เราจะตอบกลับภายใน 24–48 ชั่วโมง ยังไม่ต้องจ่ายเงินและยังไม่ได้จองรถครับ','Check your dates and contact details. We’ll reply within 24 to 48 hours. No payment or reservation is made here.')
  $('#edit').textContent=t('แก้ไข','Edit')
  $('#send').textContent=t('ส่งคำขอราคา','Send quote request')
  const delivery=$('#delivery')
@@ -195,7 +195,7 @@ receipt.onload=()=>{
 $('#delivery').onsubmit=()=>{
  waiting=true
  $('#send').disabled=true
- $('#hint').textContent=t('กำลังส่งรายละเอียดทริปให้บีกับโน้ตครับ…','Sending your trip details to Be and Note…')
+ $('#hint').textContent=t('กำลังส่งรายละเอียดทริปให้ทีมคนขับของเราครับ…','Sending your trip details to our drivers…')
  setTimeout(()=>{if(waiting){waiting=false;$('#send').disabled=false;$('#hint').textContent=t('ยังตรวจสอบผลการส่งไม่ได้ครับ ลองเช็กอินเทอร์เน็ตก่อนส่งอีกครั้ง','We couldn’t verify delivery. Please check your connection before trying again.')}},25000)
 }
 window.addEventListener('pageshow',()=>{$('#send').disabled=false;if($('#review').open)$('#review').close()})
